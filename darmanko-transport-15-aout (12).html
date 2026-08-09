@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARMANKO TRANSPORT — Samedi 15 Août</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0b2545;
+    --night-2:#123a6b;
+    --dawn:#bfe0f5;
+    --dawn-deep:#3d8fd1;
+    --clay:#1d5fa8;
+    --clay-light:#2e75c4;
+    --sand:#eaf3fb;
+    --paper:#ffffff;
+    --ink:#10233f;
+    --ink-soft:#4a6079;
+    --line:#c9dcee;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:6vh 6vw 8vh;
+    background:linear-gradient(180deg, var(--night) 0%, var(--night-2) 45%, var(--dawn-deep) 88%, var(--dawn) 100%);
+    color:var(--sand);
+    overflow:hidden;
+  }
+  .stars{
+    position:absolute; inset:0 0 40% 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff8, transparent),
+      radial-gradient(1.5px 1.5px at 28% 8%, #fff6, transparent),
+      radial-gradient(1px 1px at 45% 22%, #fffa, transparent),
+      radial-gradient(1.5px 1.5px at 62% 12%, #fff7, transparent),
+      radial-gradient(1px 1px at 78% 25%, #fff9, transparent),
+      radial-gradient(1.5px 1.5px at 88% 15%, #fff6, transparent),
+      radial-gradient(1px 1px at 20% 35%, #fff5, transparent),
+      radial-gradient(1px 1px at 55% 33%, #fff5, transparent);
+    opacity:.8;
+    animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.5;} to{opacity:1;} }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.78rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--dawn);
+    position:relative;
+    z-index:2;
+    margin-bottom:1.1rem;
+  }
+  .hero h1{
+    position:relative; z-index:2;
+    font-size:clamp(2.6rem, 8vw, 6rem);
+    font-weight:700;
+    line-height:.95;
+    color:#fbf7ef;
+  }
+  .hero h1 span{color:var(--dawn);}
+  .hero-sub{
+    position:relative; z-index:2;
+    max-width:36em;
+    margin-top:1.3rem;
+    font-size:clamp(1rem,2vw,1.2rem);
+    color:var(--sand);
+    opacity:.9;
+    line-height:1.5;
+  }
+  .hero-route{
+    position:relative; z-index:2;
+    margin-top:2.2rem;
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:clamp(.85rem,1.6vw,1.05rem);
+  }
+  .hero-route .stop{
+    background:rgba(251,247,239,.08);
+    border:1px solid rgba(251,247,239,.25);
+    padding:.4rem .8rem;
+    border-radius:2px;
+  }
+  .hero-route .arrow{color:var(--dawn); opacity:.8;}
+  .hero-cta{
+    position:relative; z-index:2;
+    margin-top:2.6rem;
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    width:fit-content;
+    background:var(--clay);
+    color:#fbf7ef;
+    border:none;
+    padding:.95rem 1.7rem;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    border-radius:3px;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .hero-cta:hover{background:var(--clay-light); transform:translateY(-1px);}
+  .hero-scroll{
+    position:absolute; bottom:2.3rem; left:6vw; z-index:2;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--sand); opacity:.65;
+  }
+  .hero-van-photo{
+    position:absolute;
+    right:5vw;
+    bottom:6vh;
+    width:min(36vw, 400px);
+    aspect-ratio:4/3;
+    object-fit:cover;
+    border-radius:6px;
+    z-index:2;
+    box-shadow:0 25px 60px -15px rgba(0,0,0,.55);
+    border:1px solid rgba(251,247,239,.25);
+    filter:saturate(1.05) contrast(1.03);
+  }
+  @media (max-width:760px){
+    .hero-van-photo{ position:relative; right:auto; bottom:auto; width:100%; margin-top:2.5rem; }
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:5.5rem 6vw;}
+  .section-head{max-width:40em; margin-bottom:3rem;}
+  .section-head .eyebrow{color:var(--clay);}
+  .section-head h2{font-size:clamp(1.8rem,4vw,2.7rem); font-weight:600;}
+  .section-head p{color:var(--ink-soft); margin-top:.8rem; line-height:1.6;}
+
+  /* ===== DEPARTURE BOARD ===== */
+  .board-wrap{
+    background:var(--night);
+    color:var(--sand);
+  }
+  .board-wrap .section-head .eyebrow{color:var(--dawn);}
+  .board-wrap .section-head h2{color:#fbf7ef;}
+  .board-wrap .section-head p{color:var(--sand); opacity:.8;}
+
+  .board{
+    border:1px solid rgba(191,224,245,.25);
+    border-radius:4px;
+    overflow:hidden;
+    background:#0f1730;
+  }
+  .board-row{
+    display:grid;
+    grid-template-columns:2.5rem 1fr auto 8rem;
+    gap:1rem;
+    align-items:center;
+    padding:1.1rem 1.4rem;
+    border-bottom:1px solid rgba(191,224,245,.14);
+    font-family:'JetBrains Mono', monospace;
+  }
+  .board-row:last-child{border-bottom:none;}
+  .board-row .idx{color:var(--dawn); font-size:.85rem;}
+  .board-row .name{font-size:1.05rem; letter-spacing:.02em;}
+  .board-row .dest{color:var(--sand); opacity:.65; font-size:.85rem;}
+  .board-row .time{
+    justify-self:end;
+    font-size:1.3rem;
+    font-weight:700;
+    color:#fbf7ef;
+    padding:.2rem .6rem;
+    background:rgba(79,168,224,.16);
+    border:1px solid rgba(79,168,224,.45);
+    border-radius:2px;
+  }
+  .board-head{
+    display:grid;
+    grid-template-columns:2.5rem 1fr auto 8rem;
+    gap:1rem;
+    padding:.7rem 1.4rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--dawn);
+    opacity:.75;
+    border-bottom:1px solid rgba(191,224,245,.25);
+  }
+  .board-head .time{justify-self:end;}
+  .board-dest-line{
+    margin-top:1.2rem;
+    display:flex;
+    align-items:center;
+    gap:.7rem;
+    font-family:'JetBrains Mono', monospace;
+    color:var(--sand);
+    opacity:.85;
+    font-size:.95rem;
+  }
+  .board-dest-line .pill{
+    border:1px solid rgba(191,224,245,.4);
+    padding:.35rem .7rem;
+    border-radius:2px;
+  }
+
+  /* ===== FARE ===== */
+  .fare-strip{
+    background:var(--paper);
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .fare-item{
+    background:var(--paper);
+    padding:2.2rem 1.8rem;
+  }
+  .fare-item .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .fare-item .value{
+    font-family:'Fraunces', serif;
+    font-size:2rem;
+    font-weight:600;
+    margin-top:.5rem;
+    color:var(--night);
+  }
+  .fare-item .value.clay{color:var(--clay);}
+
+  /* ===== RESERVATION ===== */
+  .resa-wrap{
+    background:#fbf7ef;
+  }
+  .resa-grid{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:3.5rem;
+  }
+  @media (max-width:800px){ .resa-grid{grid-template-columns:1fr;} }
+
+  .resa-notes p{
+    color:var(--ink-soft);
+    line-height:1.7;
+    margin:0 0 1.2rem;
+  }
+  .wave-box{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:4px solid #1dd3f0;
+    border-radius:4px;
+    padding:1.1rem 1.3rem;
+    margin-bottom:1.4rem;
+  }
+  .wave-badge{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:3rem;
+    height:3rem;
+    border-radius:50%;
+    background:#1dd3f0;
+    color:#fff;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:.82rem;
+    letter-spacing:-0.02em;
+  }
+  .wave-info{
+    display:flex;
+    flex-direction:column;
+    gap:.2rem;
+  }
+  .wave-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .wave-number{
+    font-family:'JetBrains Mono', monospace;
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--night);
+    letter-spacing:.03em;
+  }
+  .resa-notes .who{
+    margin-top:2rem;
+    padding-top:1.4rem;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace;
+    font-size:.82rem;
+    color:var(--ink-soft);
+  }
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:1.2rem;
+  }
+  .field{display:flex; flex-direction:column; gap:.45rem;}
+  .field label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .field input, .field select{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1rem;
+    padding:.85rem 1rem;
+    border:1px solid var(--line);
+    border-radius:3px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field input:focus, .field select:focus{
+    outline:2px solid var(--clay);
+    outline-offset:1px;
+  }
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;}
+  @media (max-width:520px){ .row-2{grid-template-columns:1fr;} }
+
+  .submit-btn{
+    margin-top:.6rem;
+    background:var(--clay);
+    color:#fbf7ef;
+    border:none;
+    padding:1.05rem 1.7rem;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:1.02rem;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .submit-btn:hover{background:var(--clay-light); transform:translateY(-1px);}
+  .form-hint{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.78rem;
+    color:var(--ink-soft);
+    opacity:.8;
+  }
+
+  footer{
+    background:var(--night);
+    color:var(--sand);
+    padding:2.5rem 6vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.8rem;
+    opacity:.75;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .stars{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="stars"></div>
+  <div class="eyebrow">Départ à l'aube — samedi 15 août</div>
+  <h1>DARMANKO<br><span>TRANSPORT</span></h1>
+  <p class="hero-sub">Un seul bus, quatre points de ramassage, deux destinations. Réservez votre place pour rejoindre Touba et Mbacké dans le calme du petit matin.</p>
+  <div class="hero-route">
+    <span class="stop">Village L</span>
+    <span class="arrow">→</span>
+    <span class="stop">Village N</span>
+    <span class="arrow">→</span>
+    <span class="stop">Village Q</span>
+    <span class="arrow">→</span>
+    <span class="stop">Village P</span>
+    <span class="arrow">⇢</span>
+    <span class="stop">Touba / Mbacké</span>
+  </div>
+  <a href="#reservation" class="hero-cta">Réserver ma place — 4500f</a>
+  <div class="hero-scroll">↓ Horaires de départ</div>
+
+  <img
+    class="hero-van-photo"
+    src="https://images.unsplash.com/photo-1632276536839-84cad7fd03b0?fm=jpg&amp;q=80&amp;w=1200&amp;auto=format&amp;fit=crop"
+    alt="Bus moderne sur la route"
+  />
+</section>
+
+<section class="resa-wrap" id="reservation">
+  <div class="section-head">
+    <div class="eyebrow">Réservation</div>
+    <h2>Réservez votre place</h2>
+    <p>Remplissez le formulaire ci-dessous. Votre demande est envoyée directement à l'équipe DARMANKO TRANSPORT, sans quitter le site.</p>
+  </div>
+
+  <div class="resa-grid">
+    <div class="resa-notes">
+      <div class="wave-box">
+        <div class="wave-badge">Wave</div>
+        <div class="wave-info">
+          <span class="wave-label">Paiement par Wave</span>
+          <span class="wave-number">77 705 60 97</span>
+        </div>
+      </div>
+      <p>Une fois votre réservation envoyée, vous serez automatiquement redirigé vers l'application Wave pour régler le tarif. Gardez la capture de la transaction — elle vous sera demandée à l'embarquement.</p>
+      <div class="who">
+        Réservations reçues par :<br>
+        ndmb7265@gmail.com<br>
+        assniang173@gmail.com
+      </div>
+    </div>
+
+    <form id="resaForm">
+      <div class="row-2">
+        <div class="field">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" required placeholder="Votre nom et prénom">
+        </div>
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input type="tel" id="tel" required placeholder="7X XXX XX XX">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="village">Village de départ</label>
+          <select id="village" required>
+            <option value="">Choisir un point de ramassage</option>
+            <option value="Village L (04h00)">Village L — 04h00</option>
+            <option value="Village N (04h15)">Village N — 04h15</option>
+            <option value="Village Q (04h25)">Village Q — 04h25</option>
+            <option value="Village P (04h35)">Village P — 04h35</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="destination">Destination</label>
+          <select id="destination" required>
+            <option value="">Choisir la destination</option>
+            <option value="Touba">Touba</option>
+            <option value="Mbacké">Mbacké</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="places">Nombre de places</label>
+        <input type="number" id="places" min="1" value="1" required>
+      </div>
+
+      <button type="submit" class="submit-btn">Envoyer ma demande de réservation</button>
+      <span class="form-hint">Envoie votre réservation directement, puis vous redirige vers Wave pour le paiement du tarif.</span>
+    </form>
+  </div>
+</section>
+
+<section class="board-wrap">
+  <div class="section-head">
+    <div class="eyebrow">Tableau de départ</div>
+    <h2>Quatre villages, un seul convoi</h2>
+    <p>Soyez au point de ramassage cinq minutes avant l'heure indiquée. Le bus ne repasse pas.</p>
+  </div>
+
+  <div class="board">
+    <div class="board-head">
+      <span>N°</span>
+      <span>Lieu de départ</span>
+      <span></span>
+      <span>Heure</span>
+    </div>
+    <div class="board-row">
+      <span class="idx">01</span>
+      <span class="name">Village L</span>
+      <span class="dest">→ Touba / Mbacké</span>
+      <span class="time">04h00</span>
+    </div>
+    <div class="board-row">
+      <span class="idx">02</span>
+      <span class="name">Village N</span>
+      <span class="dest">→ Touba / Mbacké</span>
+      <span class="time">04h15</span>
+    </div>
+    <div class="board-row">
+      <span class="idx">03</span>
+      <span class="name">Village Q</span>
+      <span class="dest">→ Touba / Mbacké</span>
+      <span class="time">04h25</span>
+    </div>
+    <div class="board-row">
+      <span class="idx">04</span>
+      <span class="name">Village P</span>
+      <span class="dest">→ Touba / Mbacké</span>
+      <span class="time">04h35</span>
+    </div>
+  </div>
+
+  <div class="board-dest-line">
+    <span class="pill">Arrivée</span>
+    <span>Touba</span>
+    <span style="opacity:.5;">·</span>
+    <span>Mbacké</span>
+  </div>
+</section>
+
+<section>
+  <div class="fare-strip">
+    <div class="fare-item">
+      <div class="label">Tarif unique</div>
+      <div class="value clay">4500f</div>
+    </div>
+    <div class="fare-item">
+      <div class="label">Date du voyage</div>
+      <div class="value">15 Août</div>
+    </div>
+    <div class="fare-item">
+      <div class="label">Points de ramassage</div>
+      <div class="value">4</div>
+    </div>
+    <div class="fare-item">
+      <div class="label">Destinations</div>
+      <div class="value">Touba · Mbacké</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>DARMANKO TRANSPORT — Samedi 15 Août</span>
+  <span>4 points de ramassage · Touba · Mbacké · 4500f</span>
+</footer>
+
+<script>
+  emailjs.init('MZoLNP6PctvSOFmdn');
+
+  document.getElementById('resaForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const nom = document.getElementById('nom').value;
+    const tel = document.getElementById('tel').value;
+    const village = document.getElementById('village').value;
+    const destination = document.getElementById('destination').value;
+    const places = document.getElementById('places').value;
+
+    const submitBtn = document.querySelector('#resaForm .submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+
+    emailjs.send('service_0tpgb0l', 'template_l7r9x2l', {
+      nom: nom,
+      tel: tel,
+      village: village,
+      destination: destination,
+      places: places
+    }).then(function(){
+      // Redirige vers l'appli Wave pour le paiement du tarif
+      window.location.href = 'https://pay.wave.com/m/M_sn_dLqZlChcb6O_/c/sn/?amount=4545';
+    }, function(error){
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Envoyer ma demande de réservation';
+      alert('Une erreur est survenue lors de l\'envoi. Merci de réessayer.');
+      console.error('Erreur EmailJS :', error);
+    });
+  });
+</script>
+
+</body>
+</html>
